@@ -8,6 +8,15 @@ follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Re-exported the tool contract from monorepo `d2e0004` (2026-12-02):
+  `search_cards` returns compact card summaries (identity, publication, type,
+  audience, reward program, categories, annual and foreign-transaction fee
+  rows, headline offer, APR, short description, published rank) instead of
+  full card facts, and its travel, hotel, airline and cash back best lists are
+  the personal-card view the website publishes. `get_earning_rates` returns
+  `sharedCaps`. `get_card_detail` and `compare_cards` say an empty narrative
+  section is not an unknown fact. The tool reference says the same.
+
 - Refresh ChatGPT Plugins setup and workspace permissions; document Codex MCP
   login and its independent OAuth/functional acceptance requirements.
 
