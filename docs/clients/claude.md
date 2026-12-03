@@ -1,8 +1,9 @@
 # Connect Rewardopedia to Claude
 
-**Status: unverified.** The service is deployed, but functional acceptance
-on this surface is pending. Setup steps must be checked against the current
-client UI and OAuth prerequisites. See the [compatibility table](../compatibility.md).
+**Status: verified.** A signed-in Rewardopedia account completed the full
+functional acceptance on the Claude custom connector on 2026-12-03 (see the
+[evidence](../evidence/claude-2026-12-03.md)). The Claude Code developer
+surface below remains unverified. See the [compatibility table](../compatibility.md).
 
 ## Before you connect
 

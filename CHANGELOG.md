@@ -8,6 +8,8 @@ follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Mark the Claude custom connector Verified (2026-12-03) with sanitized
+  acceptance evidence; Claude Code stays unverified.
 - Re-exported the tool contract from monorepo `d2e0004` (2026-12-02):
   `search_cards` returns compact card summaries (identity, publication, type,
   audience, reward program, categories, annual and foreign-transaction fee

@@ -20,7 +20,7 @@ ChatGPT Plugins flow requires no Developer Mode toggle.
 | Client | Tested surface | Account prerequisites | Status | Verification date | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | [ChatGPT](clients/chatgpt.md) | none yet (target: chatgpt.com web, custom MCP server from Plugins) | Workspace permission to create plugins with MCPs; OpenAI documents read/fetch-only MCP for Pro and full MCP for Business, Enterprise and Edu; ChatGPT receives the OpenID scopes (name, username, avatar and email); Rewardopedia account | Unverified | not yet verified | none |
-| [Claude](clients/claude.md) | none yet (target: claude.ai custom connector using Claude's published identity) | Free (one custom connector), Pro, Max, Team or Enterprise; Team and Enterprise need an Owner to add it; Rewardopedia account | Unverified | not yet verified | none |
+| [Claude](clients/claude.md) | claude.ai custom connector using Claude's published identity, tool calls from the Claude desktop app 7.37095.0 | Free (one custom connector), Pro, Max, Team or Enterprise; Team and Enterprise need an Owner to add it; Rewardopedia account | Verified | 2026-12-03 | [2026-12-03 run](evidence/claude-2026-12-03.md) |
 | [Grok](clients/grok.md) | none yet (target: grok.com custom MCP connector) | Grok account; Business and Enterprise need admin provisioning; OAuth client registration pending; Rewardopedia account | Unverified | not yet verified | none |
 | [Perplexity](clients/perplexity.md) | none yet (target: perplexity.ai custom remote connector) | Pro, Max or Enterprise; public OAuth client ID pending (no secret); Rewardopedia account | Unverified | not yet verified | none |
 
