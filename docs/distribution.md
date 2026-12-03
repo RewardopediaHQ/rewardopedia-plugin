@@ -36,8 +36,12 @@ of a listing, backlink or successful installation.
 | Grok Build | [Plugins and marketplace sources](https://docs.x.ai/build/features/skills-plugins-marketplaces) | Qualify source installation and OAuth separately from any central catalog placement. |
 | Perplexity | [Remote MCP guidance](https://www.perplexity.ai/help-center/en/articles/11502712-local-and-remote-mcps-for-perplexity) | Verify supported account/surface and public OAuth registration; client values are still pending. |
 | Official MCP Registry | [Publisher guide](https://modelcontextprotocol.io/registry/quickstart) | Verify namespace/domain ownership and current remote-server schema. Prepare versioned metadata against the qualified HTTPS endpoint; validate with the current publisher before authorized publication. |
-| Smithery | [Publish guide](https://smithery.ai/docs/build/publish) | Verify current remote-server ownership/claim and OAuth support, then validate this metadata and the actual installation path. |
 | Glama | [Server directory](https://glama.ai/mcp/servers) | Verify the current listing/claim route and remote OAuth install support before filing the packet. |
+
+Smithery is not a target: its publish route, accounts and CLI shut down on
+2026-10-31 ([notice](https://smithery.ai/future)), and the remaining registry
+is curated, with no self-serve listing. Re-evaluate only if a listing route
+reopens.
 
 Record package validation, direct connection, functional qualification,
 submission, approval, listing availability and successful installation as
