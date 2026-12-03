@@ -63,7 +63,6 @@ cutting a release, and update its date when you do.
 - [Claude plugin submission](https://claude.com/resources/articles/build-plugins-for-claude)
 - [Grok Build plugins and marketplaces](https://docs.x.ai/build/features/skills-plugins-marketplaces)
 - [Official MCP Registry](https://modelcontextprotocol.io/registry/quickstart)
-- [Smithery publication](https://smithery.ai/docs/build/publish)
 - [Glama server directory](https://glama.ai/mcp/servers)
 
 Each route needs a versioned packet, current ownership/OAuth prerequisites and

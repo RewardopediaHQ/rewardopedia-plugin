@@ -8,6 +8,9 @@ follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Removed Smithery as a distribution target: its publish route, accounts and
+  CLI shut down on 2026-10-31 and the remaining registry is curated, with no
+  self-serve listing.
 - Mark the Claude custom connector Verified (2026-12-03) with sanitized
   acceptance evidence; Claude Code stays unverified.
 - Re-exported the tool contract from monorepo `d2e0004` (2026-12-02):
