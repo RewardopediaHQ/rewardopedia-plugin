@@ -67,11 +67,26 @@ card's published rank). Filters combine. Results are paged with `page` and
 `pageSize` (at most 20); request `nextPage` until it is `null`. Results are
 search results, not recommendations.
 
+Each result is a summary: canonical slug, name, issuer, publication identity,
+card type, audience, network and tier, reward currency and program, category
+slugs, the served annual-fee and foreign-transaction-fee rows, the headline
+welcome offer, APR, the short description and, for a `ranking` request, the
+published rank. A retired product carries a `retired` marker. Earning rates,
+benefits, every offer leg and every other fee are not in search results: call
+`get_card_detail` or the fact tools for them. A `null` fee row means no row is
+served, not a $0 or waived fee.
+
+The travel, hotel, airline and cash back best lists are the personal-card view
+Rewardopedia's website publishes; business cards are on the business list.
+Other lists include every audience.
+
 ### `get_card_detail`
 
 Return one card's full published facts for the pair: fees, earning rates and
 their conditions, offers, benefits, APR, source references and publication
-identity. Unknown values are `null`.
+identity. Unknown values are `null`. Narrative sections (pros, cons,
+competitive edge, hidden gems) may be `null` or empty when Rewardopedia has
+nothing verified to say there; that is not an unknown fact.
 
 ### `compare_cards`
 
@@ -115,8 +130,10 @@ with the card's reward currency and program. Rows are those Rewardopedia
 records as current and not ended: a row whose `effectiveTo` is before today's
 UTC date is not served (UTC can be ahead of the US local date). A missing
 `effectiveTo` is an unknown end, not proof the rate continues. A cap amount
-may be unknown even when a cap period is known. Rates in different units or
-programs are not comparable as money.
+may be unknown even when a cap period is known. `sharedCaps` lists spending
+caps that several earning rows share; a row belongs to a shared cap only when
+the cap names it. Rates in different units or programs are not comparable as
+money.
 
 ### `get_card_fees`
 

@@ -6,14 +6,14 @@ silently.
 | Directory | Upstream | Upstream commit | Retrieved | License |
 | --- | --- | --- | --- | --- |
 | `agent-plugins-1.0.0/` | [agent-plugins.org/schemas/1.0.0](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json), source [agentplugins/agent-plugins-spec](https://github.com/agentplugins/agent-plugins-spec/tree/main/schemas/1.0.0) | `d92e6f443b8edcea42c039727a82afdc565779e2` | 2026-09-27 | Apache-2.0 ([`LICENSE-Apache-2.0.txt`](agent-plugins-1.0.0/LICENSE-Apache-2.0.txt)) |
-| `rewardopedia-mcp/` | Rewardopedia MCP server tool contract, exported from the private Rewardopedia monorepo (`apps/mcp-server`) | `b8739732af0ebb0ac9b28fe69cde084d0b05d392` | 2026-10-14 | MIT (this repository) |
+| `rewardopedia-mcp/` | Rewardopedia MCP server tool contract, exported from the private Rewardopedia monorepo (`apps/mcp-server`) | `d2e0004ee3de067ed52b9de7814c372c33ebc778` | 2026-12-02 | MIT (this repository) |
 
 SHA-256 of the vendored files:
 
 ```text
 0a4aad95ce337878ad38802ebf0daa3fde76abe3f65400c86bcbb1ec0b3ab883  agent-plugins-1.0.0/plugin.schema.json
 6539175bfcdf43085855183e86da40ea94b166547a72b47ae9a0a390516d3acb  agent-plugins-1.0.0/mcp.schema.json
-db4840e56de05bc0fc00e876a5ac080a52406c8d06248d8782b153de82cf9050  rewardopedia-mcp/tools.json
+f8258934e636984fd8af099398f726431d3d5ba2f09ca3ae1a78afe01d2ab6a8  rewardopedia-mcp/tools.json
 ```
 
 The validator checks these hashes. To update, download the new upstream files,
