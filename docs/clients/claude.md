@@ -1,9 +1,11 @@
 # Connect Rewardopedia to Claude
 
 **Status: verified.** A signed-in Rewardopedia account completed the full
-functional acceptance on the Claude custom connector on 2026-12-03 (see the
-[evidence](../evidence/claude-2026-12-03.md)). The Claude Code developer
-surface below remains unverified. See the [compatibility table](../compatibility.md).
+functional acceptance on the claude.ai custom connector on 2026-12-03, with
+the tool calls made from the Claude desktop app 7.37095.0 (see the
+[evidence](../evidence/claude-2026-12-03.md)). Tool calls from the claude.ai
+web app or Cowork are not yet tested, and the Claude Code developer surface
+below remains unverified. See the [compatibility table](../compatibility.md).
 
 ## Before you connect
 
