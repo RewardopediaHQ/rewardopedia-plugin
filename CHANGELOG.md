@@ -13,6 +13,17 @@ follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
   self-serve listing.
 - Mark the Claude custom connector Verified (2026-12-03) with sanitized
   acceptance evidence; Claude Code stays unverified.
+- Re-exported the tool contract from monorepo `4b070c7` (2026-12-03), which
+  includes RewardopediaHQ/rewardopedia-mono-repo#7244 (mono-repo #3548 F2):
+  `get_card_detail` and `compare_cards` return a compact card fact summary
+  with every card fact kept and the UI-only fields (`affiliateLink`,
+  `referralApplyUrl`, `seo`, `bgColor`, `image`) dropped. Benefit limits and
+  source excerpts, typed rate components and other offer legs come from the
+  fact tools. Earning-rate category and conditions, and other named source
+  text, are the issuer's `en-US` wording at every locale; `get_earning_rates`
+  returns `issuerTextLocale` and `reviewedEarningTerms`, and
+  `recommend_cards` returns `issuerTextLocale`. The tool reference says the
+  same.
 - Re-exported the tool contract from monorepo `d2e0004` (2026-12-02):
   `search_cards` returns compact card summaries (identity, publication, type,
   audience, reward program, categories, annual and foreign-transaction fee

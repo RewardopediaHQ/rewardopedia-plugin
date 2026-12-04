@@ -22,6 +22,19 @@ the difference as a documentation bug.
 - **Qualification.** Card results come only from cards with an eligible
   Rewardopedia publication for exactly the requested pair. A card missing from
   a result is not evidence that it does not exist.
+- **Source text language.** Some source text is the issuer's or source's own
+  English (`en-US`) wording at every `contentLocale`, including `es-US`:
+  earning-rate category and conditions, a benefit's name and its
+  `displayTitle` unless `displayTitleSource` is `card_copy`, string values in
+  `benefitSpecificData`, source titles and `sourceExcerpts` (verbatim quotes),
+  an offer's `qualifyingSpendScope`, a fee's `waiverConditions`, and the fixed
+  label `Waived first year` (read `waivedFirstYear`, which is
+  language-neutral). It is not a fallback to another publication. Benefit
+  `plainEnglishSummary`, `whatToWatchFor` and `cardCopy` are written for the
+  exact pair, or empty or absent when none is published for it. Wording
+  Rewardopedia reviewed for the exact pair, when it exists, is returned beside
+  the English text; prefer it. A translation the assistant makes is its own,
+  not Rewardopedia's.
 - **Unknown values.** Unknown facts are `null` or listed as unknown, never zero,
   `false` or "none".
 - **Bounded output.** Lists are paged or capped. A short list is not proof that
@@ -82,16 +95,35 @@ Other lists include every audience.
 
 ### `get_card_detail`
 
-Return one card's full published facts for the pair: fees, earning rates and
-their conditions, offers, benefits, APR, source references and publication
-identity. Unknown values are `null`. Narrative sections (pros, cons,
-competitive edge, hidden gems) may be `null` or empty when Rewardopedia has
-nothing verified to say there; that is not an unknown fact.
+Return one card's compact fact summary for the pair: canonical slug, name,
+issuer, publication identity (with its `verifiedAt`), type, audience, network
+and tier, reward currency and program, category slugs and published best-list
+ranks, every served fee row with `unreportedFeeTypes` (fee types with no row:
+unknown, never zero), the headline welcome offer, APR, credit score required,
+earning rates (row `documentId`, category, rate in its native `rateUnit`,
+conditions, cap, effective window, enrollment) with `sharedCaps`, one row per
+rich benefit (key, title, category, coverage tier and type, approved summary,
+confidence, `lastVerifiedAt` and source URLs), simple benefit rows, the short
+description, best-for line, pros, cons, competitive edge, hidden gems, value
+proposition, editorial verdict, the canonical Rewardopedia page URL when
+served, the issuer's apply and rates-and-fees links and `updatedAt`. Unknown
+values are `null`. Narrative sections (pros, cons, competitive edge, hidden
+gems) may be `null` or empty when Rewardopedia has nothing verified to say
+there; that is not an unknown fact.
+
+The summary does not carry, and its absence is never evidence of absence:
+benefit limits, activation requirements, covered and excluded items, claim
+process and source excerpts (call `get_card_benefits`); typed rate
+components, thresholds and merchant inclusions or exclusions (call
+`get_earning_rates`); every other offer leg and offer limitations (call
+`get_card_offers`). Long descriptions, FAQs and ranking explanations are not
+served.
 
 ### `compare_cards`
 
 Compare 2 to 5 cards given as `slugs`, in the requested order. Each entry is
-`available` (with the card's facts), `duplicate` (an alias or repeat of an
+`available` (with the card's compact fact summary, the same shape as
+`get_card_detail`), `duplicate` (an alias or repeat of an
 earlier entry, named by position) or `unavailable`. `complete` is `false`
 whenever an entry is unavailable: never present an incomplete comparison as
 covering every requested card. Rewardopedia does not score or rank compared
@@ -133,7 +165,10 @@ UTC date is not served (UTC can be ahead of the US local date). A missing
 may be unknown even when a cap period is known. `sharedCaps` lists spending
 caps that several earning rows share; a row belongs to a shared cap only when
 the cap names it. Rates in different units or programs are not comparable as
-money.
+money. `issuerTextLocale` is always `en-US`: each row's category and
+conditions are the issuer's own wording at every `contentLocale`.
+`reviewedEarningTerms`, when present, carries category and conditions wording
+Rewardopedia reviewed for exactly this pair; prefer it.
 
 ### `get_card_fees`
 
@@ -194,6 +229,11 @@ orders candidates; the tool never re-ranks them.
   and publication identity, `exclusions` as counts per reason, and
   `followUpQuestions` as objects with a `code` and, where relevant,
   `allowedValues`.
+- **Issuer wording.** Earning category and conditions in reasons and
+  drawbacks are the issuer's `en-US` wording at every pair; `issuerTextLocale`,
+  when present, is always `en-US`. `reviewedCategory` and
+  `reviewedConditions`, when present, are that earning row's wording reviewed
+  for exactly this pair; prefer them.
 - The result makes no eligibility, approval-odds, dollar-savings or
   cross-currency value claim.
 - **History.** The call records only the top goal, the pair, the
