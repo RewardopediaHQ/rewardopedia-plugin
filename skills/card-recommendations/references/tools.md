@@ -85,8 +85,9 @@ card type, audience, network and tier, reward currency and program, category
 slugs, the served annual-fee and foreign-transaction-fee rows, the headline
 welcome offer, APR, the short description and, for a `ranking` request, the
 published rank. A retired product carries a `retired` marker. Earning rates,
-benefits, every offer leg and every other fee are not in search results: call
-`get_card_detail` or the fact tools for them. A `null` fee row means no row is
+benefits, every offer leg and every other fee are not in search results. Call
+`get_card_detail` or the fact tools for earning rates, benefits and fees, and
+`get_card_offers` for every offer leg. A `null` fee row means no row is
 served, not a $0 or waived fee.
 
 The travel, hotel, airline and cash back best lists are the personal-card view
