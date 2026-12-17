@@ -1,6 +1,6 @@
 ---
 name: travel-recommendations
-description: Use the Rewardopedia travel and knowledge-graph MCP tools to explore published destination guides, neighborhoods and activities, verified hotel entity signals, deterministic trip-fit hotel scoring, hotel loyalty programs and card status grants, transfer partners, and destination-to-card trip paths. Use when the user asks where to stay, which hotel fits a trip, destination visa/season/Cost Index facts, or which credit cards and loyalty programs connect to a destination.
+description: Use the Rewardopedia travel MCP tools to explore published destination facts (season windows, visa rules, Cost Index summaries) and to search and deterministically score verified hotel signals for a trip. Use when the user asks where to stay, which hotel fits a trip, or destination visa/season/Cost Index facts; for a personalized credit-card shortlist, use the card-recommendations skill.
 license: MIT
 compatibility: Requires the remote Rewardopedia MCP server at https://mcp.rewardopedia.com/mcp with the travel:read OAuth scope and a signed-in Rewardopedia account. Supported locale/market pairs are en-US/US and es-US/US only.
 metadata:
@@ -8,17 +8,21 @@ metadata:
   status: pre-release
 ---
 
-# Rewardopedia travel recommendations & knowledge graph
+# Rewardopedia travel recommendations
 
 The Rewardopedia travel tools return published, source-referenced destination
-facts, verified hotel entity signals, deterministic trip-fit hotel scores, and
-travel loyalty knowledge-graph paths for `en-US/US` and `es-US/US`.
+facts and verified hotel signals for `en-US/US` and `es-US/US`.
+
+Only five travel tools are registered on the MCP server: `list_destinations`,
+`get_destination_detail`, `search_hotel_signals`, `get_hotel_signals` and
+`score_hotel_signals`. Hotel loyalty programs, transfer partners and
+destination-to-card paths are not registered yet; do not call tools for them.
 
 ## Guardrails
 
-- **Read-only & zero history writes:** Destination, hotel-signal, and travel
-  knowledge-graph tools (`travel:read`) are strictly read-only and idempotent.
-  They do not save user context or write request history.
+- **Read-only & zero history writes:** Destination and hotel-signal tools
+  (`travel:read`) are strictly read-only and idempotent. They do not save user
+  context or write request history.
 - **Exact locale/market pairs:** Pass `contentLocale: "en-US"` or `"es-US"` and
   `market: "US"`. Never substitute English facts when Spanish is requested and
   unpublished.
@@ -36,10 +40,10 @@ travel loyalty knowledge-graph paths for `en-US/US` and `es-US/US`.
 
 ## Recommended Workflow
 
-1. **Discover destination facts & places:**
+1. **Discover destination facts:**
    - Call `list_destinations` to find published destination slugs, then
-     `get_destination_detail` (season windows, visa rules, Cost Index summary)
-     and `get_destination_places` (neighborhoods and activity graph).
+     `get_destination_detail` for season windows, visa rules and the Cost Index
+     summary.
 2. **Search & deterministically score hotels for the trip:**
    - Call `search_hotel_signals` with the user's constraints (required/excluded
      facts, star class, airport taxi minutes, geoBox) to find candidate hotel
@@ -47,13 +51,9 @@ travel loyalty knowledge-graph paths for `en-US/US` and `es-US/US`.
    - Call `get_hotel_signals` for detailed dated receipts or
      `score_hotel_signals` to deterministically rank 1-20 verified hotels for
      the user's trip context.
-3. **Connect loyalty programs, transfer partners, and credit cards:**
-   - Call `get_trip_card_paths` for a destination's structural graph
-     (`destination -> operating hotel programs -> cobrand & transfer cards`),
-     reporting any `missing` hops explicitly.
-   - Call `list_hotel_programs`, `get_hotel_program_detail` (elite tiers &
-     verified card status grants), and `get_program_transfer_partners` (fixed
-     vs. conditional/held transfer ratios, keeping `ratioPointsOut: null` when
-     held).
-   - If the user also wants a personalized credit-card shortlist, follow the
+3. **Credit cards and loyalty:**
+   - The MCP server does not register hotel-program, transfer-partner or
+     destination-to-card path tools; do not infer those relationships from
+     destination or hotel facts.
+   - If the user wants a personalized credit-card shortlist, follow the
      `card-recommendations` skill (`recommend_cards`).

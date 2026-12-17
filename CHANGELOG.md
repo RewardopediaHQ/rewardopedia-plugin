@@ -42,6 +42,12 @@ follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- `travel-recommendations` skill for the five registered travel tools:
+  destination facts (`list_destinations`, `get_destination_detail`) and
+  verified hotel signal search, receipts and deterministic trip-fit scoring
+  (`search_hotel_signals`, `get_hotel_signals`, `score_hotel_signals`). Hotel
+  loyalty programs, transfer partners and destination-to-card paths are not
+  registered on the MCP server yet and are not documented as callable.
 - Portable Agent Plugins manifest (`plugin.json`, `mcp.json`) with OpenAI
   install-surface metadata, and Claude Code manifest, marketplace and
   `.mcp.json`, all pointing at `https://mcp.rewardopedia.com/mcp` (not yet live).
