@@ -42,6 +42,11 @@ follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Self-contained Claude Directory plugin bundle at `plugins/rewardopedia/`
+  with a 512x512 square brand icon (`.claude-plugin/icon.png`),
+  `privacyPolicyUrl`, plain informational disclaimer, `.mcp.json`, and
+  mirrored `card-recommendations` and `travel-recommendations` skills so
+  directory submission excludes repo-root development and test files.
 - `travel-recommendations` skill for the five registered travel tools:
   destination facts (`list_destinations`, `get_destination_detail`) and
   verified hotel signal search, receipts and deterministic trip-fit scoring

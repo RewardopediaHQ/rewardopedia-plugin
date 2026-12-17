@@ -134,7 +134,20 @@ def check_skills(root: Path) -> list[Finding]:
         findings.append(Finding(CHECK, "skills/", "no skills/<name>/SKILL.md found"))
     for path in skill_files:
         relative = path.as_posix()
-        if len(path.parts) != 3 or path.parts[0] != "skills":
+        if len(path.parts) == 3 and path.parts[0] == "skills":
+            skill_dir = path.parts[1]
+        elif len(path.parts) == 5 and path.parts[:3] == ("plugins", "rewardopedia", "skills"):
+            skill_dir = path.parts[3]
+            canonical = root / "skills" / skill_dir / "SKILL.md"
+            if not canonical.is_file() or (root / path).read_bytes() != canonical.read_bytes():
+                findings.append(
+                    Finding(
+                        CHECK,
+                        relative,
+                        f"must mirror skills/{skill_dir}/SKILL.md verbatim",
+                    )
+                )
+        else:
             findings.append(Finding(CHECK, relative, "skills must live at skills/<name>/SKILL.md"))
             continue
         frontmatter, error = parse_frontmatter((root / path).read_text(encoding="utf-8"))
@@ -143,7 +156,7 @@ def check_skills(root: Path) -> list[Finding]:
             continue
         if validator is not None:
             findings.extend(_schema_errors(validator, frontmatter, relative))
-        if isinstance(frontmatter, dict) and frontmatter.get("name") != path.parts[1]:
+        if isinstance(frontmatter, dict) and frontmatter.get("name") != skill_dir:
             findings.append(
                 Finding(CHECK, relative, "frontmatter name must match the skill directory name")
             )

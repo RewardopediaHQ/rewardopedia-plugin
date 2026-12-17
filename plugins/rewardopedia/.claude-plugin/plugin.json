@@ -1,0 +1,23 @@
+{
+  "name": "rewardopedia",
+  "displayName": "Rewardopedia",
+  "version": "0.1.0",
+  "description": "Source-backed US credit card and travel intelligence: compare cards, build qualitative shortlists, explore destination facts, and score verified hotel signals via Rewardopedia's MCP server. Informational only—not professional financial, credit, tax, or legal advice.",
+  "author": {
+    "name": "Rewardopedia",
+    "url": "https://www.rewardopedia.com"
+  },
+  "homepage": "https://www.rewardopedia.com",
+  "repository": "https://github.com/RewardopediaHQ/rewardopedia-plugin",
+  "privacyPolicyUrl": "https://www.rewardopedia.com/policy",
+  "license": "MIT",
+  "keywords": [
+    "credit-cards",
+    "rewards",
+    "travel",
+    "hotels",
+    "card-comparison",
+    "recommendations",
+    "mcp"
+  ]
+}
