@@ -26,7 +26,7 @@ VENDOR_HASHES = {
     f"{VENDOR_DIR}/mcp.schema.json": (
         "6539175bfcdf43085855183e86da40ea94b166547a72b47ae9a0a390516d3acb"
     ),
-    TOOL_SNAPSHOT: "c7791470e86bcacb513eb7b80f5b4c4e7728b2dacda70012d2639b860a096c37",
+    TOOL_SNAPSHOT: "3a6f42a64ffcb4b37fb0639568365eb2b04ce2dfcf710c0a876f8114cd46737e",
 }
 
 # Manifest file -> schema file.

@@ -1,7 +1,7 @@
 # Privacy, memory, retention and deletion
 
-Status: pre-release. This describes how the Rewardopedia MCP service is designed
-to handle your data for version 0.1.0. The service is not yet live.
+The Rewardopedia MCP service is live. These privacy rules apply when you
+connect, including while the plugin package is in pre-release.
 
 Read this before you connect an assistant to Rewardopedia.
 

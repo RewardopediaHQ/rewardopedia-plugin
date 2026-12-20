@@ -1,13 +1,17 @@
 # Rewardopedia MCP tools
 
-Status: pre-release. The server at `https://mcp.rewardopedia.com/mcp` is not yet
-live. This page describes the eleven tools for version 0.1.0. It follows the
+The server at `https://mcp.rewardopedia.com/mcp` is live. The package is
+in pre-release. This guide covers the eleven card and context tools in the
 tool contract exported from Rewardopedia's server code into
 [`schemas/vendor/rewardopedia-mcp/tools.json`](../../../schemas/vendor/rewardopedia-mcp/tools.json),
-and CI checks the examples against that contract. When the server is live, the
-tool descriptions, input/output schemas and annotations it advertises are
-authoritative; if they disagree with this page, follow the server and report
-the difference as a documentation bug.
+and CI checks examples against that contract. Follow the connected
+server’s tool descriptions, schemas and annotations if they differ.
+
+The candidate contract includes `canonicalUrl` on search hits, card details
+and available comparison entries. Use the returned link for the requested
+language. An older deployment may omit it or return `null`. In that case,
+say the website link is unavailable. Keep issuer evidence separate and
+never substitute an application link for a missing citation.
 
 ## Shared rules
 
@@ -106,8 +110,8 @@ conditions, cap, effective window, enrollment) with `sharedCaps`, one row per
 rich benefit (key, title, category, coverage tier and type, approved summary,
 confidence, `lastVerifiedAt` and source URLs), simple benefit rows, the short
 description, best-for line, pros, cons, competitive edge, hidden gems, value
-proposition, editorial verdict, the canonical Rewardopedia page URL when
-served, the issuer's apply and rates-and-fees links and `updatedAt`. Unknown
+proposition, editorial verdict, the localized Rewardopedia page URL,
+the issuer's apply and rates-and-fees links and `updatedAt`. Unknown
 values are `null`. Narrative sections (pros, cons, competitive edge, hidden
 gems) may be `null` or empty when Rewardopedia has nothing verified to say
 there; that is not an unknown fact.
@@ -123,8 +127,8 @@ served.
 ### `compare_cards`
 
 Compare 2 to 5 cards given as `slugs`, in the requested order. Each entry is
-`available` (with the card's compact fact summary, the same shape as
-`get_card_detail`), `duplicate` (an alias or repeat of an
+`available` (with a shorter summary that omits narrative and earning-rate
+conditions, which you can retrieve with `get_card_detail`), `duplicate` (an alias or repeat of an
 earlier entry, named by position) or `unavailable`. `complete` is `false`
 whenever an entry is unavailable: never present an incomplete comparison as
 covering every requested card. Rewardopedia does not score or rank compared

@@ -11,16 +11,30 @@ This proves reachability, not any client's functional acceptance. Shared backend
 gates plus the first independently verified surface can release; other clients
 remain open. A client-specific OAuth or directory delay does not block a
 qualified sibling. Prerequisite claims below require recheck at execution;
-packaging/publication routes were rechecked on 2026-10-18. ChatGPT connection
-steps and Codex MCP/OAuth guidance were rechecked on 2026-10-19; the current
-ChatGPT Plugins flow requires no Developer Mode toggle.
+packaging/publication routes were rechecked on 2026-10-18. Codex MCP/OAuth guidance was rechecked on 2026-10-19. The ChatGPT
+and Claude custom connection guides were reviewed on 2026-12-20.
+
+### Web checks on 2026-12-20
+
+ChatGPT web (custom MCP plugin) and Claude web (custom connector) used the
+deployed service at revision `c058d3b` directly. Two disposable accounts
+tested sign-in, saved facts, corrections, reconnect and account isolation.
+Each client read the other’s changes in a fresh chat on the same account.
+Both searched in English and Spanish for the US market and refused an
+unsupported locale. A wallet item matched for exclusion after its catalog
+slug was added.
+
+Both web surfaces remain **Unverified**. These checks did not cover
+selective and full deletion, stale sources, the full failure matrix or
+installation from a frozen package. Website citations were missing on
+tested responses. Neither web run qualifies a CLI or a marketplace install.
 
 ## Consumer surfaces
 
 | Client | Tested surface | Account prerequisites | Status | Verification date | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| [ChatGPT](clients/chatgpt.md) | none yet (target: chatgpt.com web, custom MCP server from Plugins) | Workspace permission to create plugins with MCPs; OpenAI documents read/fetch-only MCP for Pro and full MCP for Business, Enterprise and Edu; ChatGPT receives the OpenID scopes (name, username, avatar and email); Rewardopedia account | Unverified | not yet verified | none |
-| [Claude](clients/claude.md) | claude.ai custom connector using Claude's published identity, tool calls from the Claude desktop app 7.37095.0 | Free (one custom connector), Pro, Max, Team or Enterprise; Team and Enterprise need an Owner to add it; Rewardopedia account | Verified | 2026-12-03 | [2026-12-03 run](evidence/claude-2026-12-03.md) |
+| [ChatGPT](clients/chatgpt.md) | chatgpt.com web, custom MCP server from Plugins (partial checks above) | Workspace permission to create plugins with MCPs; check write access in the workspace; ChatGPT receives the OpenID scopes (name, username, avatar and email); Rewardopedia account | Unverified | not yet verified | none |
+| [Claude](clients/claude.md) | claude.ai custom connector using Claude's published identity, tool calls from the Claude desktop app 7.37095.0 | Free (one custom connector), Pro, Max, Ultra, Team or Enterprise; Team and Enterprise need an Owner to add it; Rewardopedia account | Verified | 2026-12-03 | [2026-12-03 run](evidence/claude-2026-12-03.md) |
 | [Grok](clients/grok.md) | none yet (target: grok.com custom MCP connector) | Grok account; Business and Enterprise need admin provisioning; OAuth client registration pending; Rewardopedia account | Unverified | not yet verified | none |
 | [Perplexity](clients/perplexity.md) | none yet (target: perplexity.ai custom remote connector) | Pro, Max or Enterprise; public OAuth client ID pending (no secret); Rewardopedia account | Unverified | not yet verified | none |
 

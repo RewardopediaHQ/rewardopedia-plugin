@@ -22,14 +22,14 @@ cutting a release, and update its date when you do.
 | Authentication | [developers.openai.com/plugins/build/auth](https://developers.openai.com/plugins/build/auth) | 2026-10-10 | OAuth 2.1 with PKCE `S256`, protected-resource metadata, CIMD client registration, default OpenID scope requests |
 | Connect and test | [developers.openai.com/plugins/deploy/connect-chatgpt](https://developers.openai.com/plugins/deploy/connect-chatgpt) | 2026-10-19 | **Add custom MCP server** and **Create as a plugin** steps at `chatgpt.com/plugins` |
 | Build skills | [developers.openai.com/plugins/build/skills](https://developers.openai.com/plugins/build/skills) | 2026-09-27 | Provider-neutral skill instructions |
-| Custom MCP connections | [OpenAI Help Center: Connecting custom MCP servers](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) | 2026-10-19 | Current Plugins flow without a Developer Mode toggle; workspace permissions and Pro read/fetch limits |
+| Custom MCP connections | [OpenAI Help Center: Connecting custom MCP servers](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) | 2026-12-20 | Current Plugins flow without a Developer Mode toggle and workspace permissions |
 | Codex MCP and OAuth | [Codex MCP configuration](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) | 2026-10-19 | Direct HTTP setup, login, CIMD discovery and exact client-specific callback handling; CLI options also checked in local 0.163.0 |
 
 ## Anthropic (Claude)
 
 | Topic | Source | Retrieved | What this repository uses |
 | --- | --- | --- | --- |
-| Claude custom connectors | [Get started with custom connectors using remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) | 2026-10-10 | Custom connector steps, the **OAuth client** choice and plan prerequisites |
+| Claude custom connectors | [Get started with custom connectors using remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) | 2026-12-20 | Custom connector steps, the **OAuth client** choice and plan prerequisites |
 | Claude Code plugin manifest | [Plugin manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference) | 2026-09-27 | `.claude-plugin/plugin.json` |
 | Claude Code marketplace | [Create a marketplace](https://code.claude.com/docs/en/plugins/create-marketplace) and [Marketplace reference](https://code.claude.com/docs/en/plugins/marketplace-reference) | 2026-10-10 (create), 2026-09-27 (reference) | `.claude-plugin/marketplace.json` with the repository root as the plugin source |
 | Claude Code MCP servers | [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp) | 2026-10-10 | `.mcp.json` with `"type": "http"`; OAuth discovery and CIMD support |

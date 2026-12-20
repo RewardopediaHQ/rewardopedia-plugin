@@ -1,9 +1,9 @@
 # Rewardopedia plugin
 
 > [!NOTE]
-> The MCP service is deployed; public `/ready` returned 200 with eleven tools
-> on 2026-10-18. Functional client qualification and a stable package release
-> are still pending. This package remains `0.1.0-dev`; see the
+> The Claude desktop custom connector passed its live checks. ChatGPT web
+> and Claude web have partial test coverage. The stable release is pending.
+> This package remains `0.1.0-dev`. See the
 > [compatibility table](docs/compatibility.md).
 
 This repository is the public, MIT-licensed package that connects AI
@@ -18,7 +18,7 @@ examples and validation. It contains no server code and no customer data.
 
 ## What the service provides
 
-The server exposes eleven tools, documented in the
+This guide covers the eleven card and context tools in the
 [tool reference](skills/card-recommendations/references/tools.md):
 
 | Area | Tools |
@@ -38,6 +38,8 @@ Scope and limits:
   comparisons that treat different reward currencies as equal money.
 
 ## Before you use it: privacy and memory
+
+Read the [Privacy Policy](https://www.rewardopedia.com/policy) before connecting.
 
 Rewardopedia keeps two kinds of data in your Rewardopedia account:
 
@@ -83,13 +85,29 @@ them before you approve. Those identity scopes are not granted to other clients
 
 ## Connect an assistant
 
-All guides are **unverified** until each client passes a live test; see the
-[compatibility table](docs/compatibility.md).
+Choose the Rewardopedia account you want to use before approving access.
+Check the account shown on the consent page. If it is wrong, cancel, switch
+accounts on Rewardopedia and start the connection again. Each assistant
+needs its own consent, even when both use the same Rewardopedia account.
+
+Start with “Using Rewardopedia, show my saved facts separately from request
+history.” The inspection can appear in history even on a new account.
+To check sharing, open a fresh chat in the second assistant and ask the
+same question without naming any saved facts. Disconnecting an assistant
+leaves saved context in place. See [privacy and deletion](docs/privacy-and-memory.md).
+
+For ownership matching, ask the assistant to search the catalog and show
+the exact product before you confirm a save. Use the returned slug as
+`cardSlug` alongside the product name. A name alone can leave the card
+unmatched. To correct it, update the existing entry using the latest
+context version and check that only one entry remains.
+
+The [compatibility table](docs/compatibility.md) lists evidence by surface.
 
 | Client | Guide | Status |
 | --- | --- | --- |
 | ChatGPT | [ChatGPT setup](docs/clients/chatgpt.md) | Unverified |
-| Claude | [Claude setup](docs/clients/claude.md) | Unverified |
+| Claude | [Claude setup](docs/clients/claude.md) | Verified on desktop 7.37095.0 with the custom connector only |
 | Grok | [Grok setup](docs/clients/grok.md) | Unverified |
 | Perplexity | [Perplexity setup](docs/clients/perplexity.md) | Unverified |
 | Cursor | [Cursor setup](docs/clients/cursor.md) | Unverified |

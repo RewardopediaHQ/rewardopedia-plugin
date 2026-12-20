@@ -1,8 +1,8 @@
 # Connect Rewardopedia to ChatGPT
 
 **Status: unverified.** The service is deployed, but functional acceptance
-on this surface is pending. Setup steps must be checked against the current
-client UI and OAuth prerequisites. See the [compatibility table](../compatibility.md).
+on this surface is pending. The custom web connection passed partial
+cross-client checks on 2026-12-20. Check your workspace permissions first. See the [compatibility table](../compatibility.md).
 
 ## Before you connect
 
@@ -17,7 +17,8 @@ and how to inspect or delete saved context.
 - **Account:** a workspace that permits custom MCP connections and write
   actions. OpenAI documents full MCP for Business and Enterprise/Edu; Business
   requires an admin or owner, while Enterprise/Edu can authorize members through
-  RBAC. Pro has read/fetch access only. Every Rewardopedia card tool records
+  RBAC. An individual web test does not establish availability for every
+  plan. Every Rewardopedia card tool records
   sanitized request history, so a read/fetch-only connection cannot qualify the
   complete flow. Verify the actual workspace permissions before connecting.
 - **Rewardopedia:** a Rewardopedia account to sign in with during OAuth.
@@ -49,6 +50,10 @@ and how to inspect or delete saved context.
    avatar and email address with ChatGPT. The consent screen lists them
    before you approve.
 8. Start a new chat, type `@` in the prompt box and select Rewardopedia.
+
+Review one-time tool approvals before continuing. Even a card lookup
+records request history. If the connection opens under the wrong account,
+cancel and follow the [account selection steps](../../README.md#connect-an-assistant).
 
 ## Try it
 

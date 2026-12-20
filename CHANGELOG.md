@@ -8,6 +8,14 @@ follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Refresh the candidate card tool descriptions from `0ca414d`. Explain
+  localized website citations and how to handle deployments without them.
+  The eleven tool names, inputs and top-level result fields are unchanged.
+- Clarify which Claude surface passed acceptance, record partial web checks
+  and explain account selection, shared context and catalog matching.
+- Link the privacy policy and include the existing website favicon for the
+  Claude directory checks.
+
 - Removed Smithery as a distribution target: its publish route, accounts and
   CLI shut down on 2026-10-31 and the remaining registry is curated, with no
   self-serve listing.
