@@ -3,9 +3,8 @@
 **Status: verified.** A signed-in Rewardopedia account completed the full
 functional acceptance on the claude.ai custom connector on 2026-12-03, with
 the tool calls made from the Claude desktop app 7.37095.0 (see the
-[evidence](../evidence/claude-2026-12-03.md)). Tool calls from the claude.ai
-web app or Cowork are not yet tested, and the Claude Code developer surface
-below remains unverified. See the [compatibility table](../compatibility.md).
+[evidence](../evidence/claude-2026-12-03.md)). Claude web passed partial cross-client
+checks on 2026-12-20. Claude web, Cowork and Claude Code remain unverified. See the [compatibility table](../compatibility.md).
 
 ## Before you connect
 
@@ -19,12 +18,16 @@ and how to inspect or delete saved context.
   Cowork). Claude connects to the server from Anthropic's cloud, not from your
   device.
 - **Account:** Anthropic states custom connectors are available on Free, Pro,
-  Max, Team and Enterprise plans. Free plans are limited to one custom
+  Max, Ultra, Team and Enterprise plans. Free plans are limited to one custom
   connector. On Team and Enterprise plans an Owner must add the connector for
   the organization before members can connect.
 - **Rewardopedia:** a Rewardopedia account to sign in with during OAuth.
 
 ## Connect (Free, Pro and Max plans)
+
+If Rewardopedia is already listed, use the existing connector. Claude can
+reject a second connector with the same URL. To switch accounts, disconnect
+it, select the intended Rewardopedia account and reconnect.
 
 1. Go to **Customize > Connectors**.
 2. Select **+ Add**, then **Add custom connector**.
@@ -35,12 +38,14 @@ and how to inspect or delete saved context.
 5. Under **Authentication**, choose **Sign in now** or **Sign in when
    needed**.
 6. Under **OAuth client**, choose **Use Claude's published identity
-   (Recommended)**. Rewardopedia accepts Claude's published identity only;
+   (Recommended)** (also called **Claude's OAuth client (CIMD)**).
+   Rewardopedia accepts Claude's published identity only;
    **Register automatically** is not supported, and no client ID or secret is
    needed.
 7. Leave **Request headers** empty and select **Add**. Sign in to
    Rewardopedia and review the requested permissions: `cards:read`,
-   `context:read` and `context:write`.
+   `context:read` and `context:write`. The card and context checks work
+   without `travel:read`. Review any request for continued access separately.
 8. In a conversation, open the **+** menu, choose **Connectors**, and turn on
    Rewardopedia.
 
