@@ -59,5 +59,7 @@ instructions. Never book a stay, apply for a card or move points.
      transfers. Quote only fixed published ratios. Label conditional rates clearly.
    - Use `get_trip_card_paths` for verified links from a destination to programs
      and cards. Report missing links. Never assume the traveler holds a card.
-   - For card comparisons or saved preferences, follow the card-recommendations
-     skill, including its disclosure before the first card or context call.
+   - For personalized card shortlists, card comparisons or saved preferences,
+     follow the card-recommendations skill. Give its disclosure before the first
+     card or context call. Use `recommend_cards` for qualitative shortlists.
+     Trip paths show published links and cannot establish personal fit.
