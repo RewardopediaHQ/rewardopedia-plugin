@@ -34,7 +34,7 @@ TOOLS = (
 SCOPES = ("cards:read", "context:read", "context:write")
 
 # Manifests that carry the plugin release version.
-VERSIONED_MANIFESTS = ("plugin.json", ".claude-plugin/plugin.json")
+VERSIONED_MANIFESTS = ("plugin.json", ".claude-plugin/plugin.json", ".cursor-plugin/plugin.json")
 MARKETPLACE = ".claude-plugin/marketplace.json"
 
 # Hosts that are intentionally not reachable yet; external link checks skip them.

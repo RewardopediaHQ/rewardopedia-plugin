@@ -136,6 +136,8 @@ def check_skills(root: Path) -> list[Finding]:
         relative = path.as_posix()
         if len(path.parts) == 3 and path.parts[0] == "skills":
             skill_dir = path.parts[1]
+        elif len(path.parts) == 4 and path.parts[:2] == (".cursor-plugin", "skills"):
+            skill_dir = path.parts[2]
         elif len(path.parts) == 5 and path.parts[:3] == ("plugins", "rewardopedia", "skills"):
             skill_dir = path.parts[3]
             canonical = root / "skills" / skill_dir / "SKILL.md"

@@ -6,6 +6,9 @@ follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- Fix native Cursor sign-in for read-only travel tools using Cursor's registered
+  public OAuth client and the `travel:read` scope.
+
 - Lead with destinations, hotels and trip rewards. Document all ten travel
   tools, travel permissions and account history, and clarify the limits of
   financial and investment information.
