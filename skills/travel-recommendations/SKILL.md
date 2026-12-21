@@ -13,10 +13,10 @@ metadata:
 The Rewardopedia travel tools return published, source-referenced destination
 facts and verified hotel signals for `en-US/US` and `es-US/US`.
 
-Only five travel tools are registered on the MCP server: `list_destinations`,
+This skill uses five travel tools including `list_destinations`,
 `get_destination_detail`, `search_hotel_signals`, `get_hotel_signals` and
 `score_hotel_signals`. Hotel loyalty programs, transfer partners and
-destination-to-card paths are not registered yet; do not call tools for them.
+destination-to-card paths are outside this skill. Do not call tools for them.
 
 ## Guardrails
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "rewardopedia",
-  "version": "0.1.0-dev",
+  "version": "0.1.0",
   "description": "Search and compare US credit cards with source-backed facts and get a qualitative shortlist that can use context you choose to save, inspect and delete.",
   "author": {
     "name": "Rewardopedia",

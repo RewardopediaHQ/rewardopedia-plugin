@@ -1,10 +1,9 @@
 # Rewardopedia plugin
 
 > [!NOTE]
-> The Claude desktop custom connector passed its live checks. ChatGPT web
-> and Claude web have partial test coverage. The stable release is pending.
-> This package remains `0.1.0-dev`. See the
-> [compatibility table](docs/compatibility.md).
+> **v0.1.0** is the first stable release. The Claude desktop custom connector
+> passed live checks. ChatGPT web and Claude web have partial test coverage.
+> See [client compatibility and release evidence](docs/compatibility.md).
 
 This repository is the public, MIT-licensed package that connects AI
 assistants to Rewardopedia's remote MCP server at

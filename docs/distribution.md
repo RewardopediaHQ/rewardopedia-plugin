@@ -1,23 +1,23 @@
 # Distribution packet
 
-Prepared 2026-10-18. All targets are **not submitted**; client functional
-qualification remains unverified. This packet is review material, not evidence
-of a listing, backlink or successful installation.
+The Claude desktop custom connector passed functional checks. See the
+[compatibility table](compatibility.md) for the exact surface. Publishing the
+package on GitHub does not establish a marketplace listing or installation.
 
 ## Shared package
 
 - Name / publisher: Rewardopedia.
 - Public source: https://github.com/RewardopediaHQ/rewardopedia-plugin
-- Current package: `0.1.0-dev`; replace with the qualified stable tag and archive
-  checksums before submission. Do not submit a development version as stable.
+- Use the `v0.1.0` release archives and verify them against the accompanying
+  `SHA256SUMS` before submission.
 - Product: https://www.rewardopedia.com
 - Support: https://www.rewardopedia.com/contact
 - Privacy: https://www.rewardopedia.com/policy
 - Terms: https://www.rewardopedia.com/terms
 - Remote MCP: `https://mcp.rewardopedia.com/mcp` (HTTP transport, OAuth).
-- Scope: US credit-card facts and qualitative matching in en-US and es-US;
-  eleven tools, optional saved context and automatic sanitized request history.
-  No live booking, approval guarantee, financial transaction or travel-data claim.
+- The package covers US card comparisons, qualitative matching, optional
+  saved context, destination facts and hotel signals in en-US and es-US.
+  It cannot book travel, guarantee approval or execute financial transactions.
 - Assets and review cases: `plugin.json`, `assets/rewardopedia-icon.png`.
 - Qualification: [compatibility](compatibility.md), `release-readiness.json`.
 - Example: search for dining cards, compare returned canonical identities, then
