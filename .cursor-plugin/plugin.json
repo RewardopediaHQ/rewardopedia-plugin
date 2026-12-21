@@ -8,7 +8,7 @@
   },
   "license": "MIT",
   "skills": [
-    "./skills/travel-recommendations"
+    "./.cursor-plugin/skills"
   ],
   "mcpServers": {
     "rewardopedia": {
