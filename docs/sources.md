@@ -56,6 +56,12 @@ cutting a release, and update its date when you do.
 | --- | --- | --- |
 | MCP authorization | [modelcontextprotocol.io authorization specification](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization) | 2026-09-27 |
 
+## Cursor (checked 2026-12-21)
+
+- [Native plugin manifests](https://docs.grok.com/build/agents-window/reference/plugins)
+- [MCP OAuth client configuration](https://docs.grok.com/build/agents-window/mcp)
+- [Cursor's public OAuth metadata](https://cursor.com/oauth/mcp-client.json)
+
 ## Independent distribution routes (checked 2026-10-18)
 
 - [OpenAI submission metadata and review cases](https://developers.openai.com/plugins/deploy/submission)

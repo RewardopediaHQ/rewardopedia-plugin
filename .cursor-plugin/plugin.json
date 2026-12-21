@@ -1,0 +1,24 @@
+{
+  "name": "rewardopedia",
+  "version": "0.1.0",
+  "description": "Explore destinations, hotels, loyalty programs and points transfers. General information only. No investment or financial advice.",
+  "author": {
+    "name": "Rewardopedia",
+    "url": "https://www.rewardopedia.com"
+  },
+  "license": "MIT",
+  "skills": [
+    "./skills/travel-recommendations"
+  ],
+  "mcpServers": {
+    "rewardopedia": {
+      "url": "https://mcp.rewardopedia.com/mcp",
+      "auth": {
+        "CLIENT_ID": "https://cursor.com/oauth/mcp-client.json",
+        "scopes": [
+          "travel:read"
+        ]
+      }
+    }
+  }
+}
