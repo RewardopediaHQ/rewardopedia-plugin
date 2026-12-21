@@ -5,23 +5,30 @@
 > passed live checks. ChatGPT web and Claude web have partial test coverage.
 > See [client compatibility and release evidence](docs/compatibility.md).
 
-This repository is the public, MIT-licensed package that connects AI
-assistants to Rewardopedia's remote MCP server at
-`https://mcp.rewardopedia.com/mcp`. It lets an assistant search and
-compare US credit cards using published, source-referenced facts, and build a
-qualitative shortlist for a goal you choose, optionally using facts saved to
-your Rewardopedia account.
+Explore destinations by season, cost and visa requirements. Find neighborhoods
+and activities, compare hotels by amenities and airport travel time, and see
+which loyalty programs and transfer partners fit your trip. You can also
+compare US credit card fees, rewards and benefits using published sources.
 
-It contains manifests, an assistant skill, client setup guides, synthetic
-examples and validation. It contains no server code and no customer data.
+Rewardopedia provides general information only. It does not provide investment,
+financial, credit, tax or legal advice. It cannot book travel or move points.
+
+This MIT-licensed plugin connects your assistant to
+`https://mcp.rewardopedia.com/mcp`. It contains no server code or customer data.
 
 ## What the service provides
 
-This guide covers the eleven card and context tools in the
-[tool reference](skills/card-recommendations/references/tools.md):
+Try “Compare two destinations for October. Show me local activities, typical
+costs and hotels with a pool. Include your sources and flag missing details.”
+
+See the [travel skill](skills/travel-recommendations/SKILL.md) and the
+[card and context reference](skills/card-recommendations/references/tools.md).
 
 | Area | Tools |
 | --- | --- |
+| Destinations and places | `list_destinations`, `get_destination_detail`, `get_destination_places` |
+| Hotels | `search_hotel_signals`, `get_hotel_signals`, `score_hotel_signals` |
+| Loyalty and trip rewards | `list_hotel_programs`, `get_hotel_program_detail`, `get_program_transfer_partners`, `get_trip_card_paths` |
 | Card facts | `search_cards`, `get_card_detail`, `compare_cards`, `get_card_offers`, `get_card_benefits`, `get_earning_rates`, `get_card_fees` |
 | Recommendations | `recommend_cards` |
 | Your saved context | `get_my_context`, `update_my_context`, `forget_my_context` |
@@ -47,9 +54,9 @@ Rewardopedia keeps two kinds of data in your Rewardopedia account:
   you state them. Rewardopedia's instructions tell it to explain what is saved
   first and not to save anything you ask it not to. Searches, comparisons and
   hypothetical questions never become facts.
-- **A sanitized history of every Rewardopedia tool request except
-  deletions.** This is recorded automatically, even if you never save a fact.
-  It includes card searches and comparisons.
+- **Sanitized history of card and context requests except deletions.**
+  Card searches and comparisons are recorded even if you never save a fact.
+  Travel lookups do not add entries to this history.
 
 Both belong to your Rewardopedia account and are shared by every assistant you
 connect with that account.
@@ -73,6 +80,7 @@ stored in this package.
 
 | Permission | What it allows |
 | --- | --- |
+| `travel:read` | Read destination, hotel, loyalty and trip rewards data |
 | `cards:read` | Search, look up and compare published card facts, and ask for recommendations |
 | `context:read` | Read your saved context and history, and use saved facts in recommendations |
 | `context:write` | Save, correct and delete your saved context |
@@ -121,6 +129,7 @@ listed in [docs/sources.md](docs/sources.md).
 | `plugin.json`, `mcp.json` | Portable [Agent Plugins 1.0.0](https://agent-plugins.org/) manifest and remote MCP server, with OpenAI install-surface metadata |
 | `.claude-plugin/plugin.json`, `.mcp.json` | Claude Code plugin manifest and remote MCP server |
 | `.claude-plugin/marketplace.json` | Claude Code marketplace that serves this repository as one plugin |
+| `skills/travel-recommendations/` | Destination, hotel and loyalty lookups |
 | `skills/card-recommendations/` | Assistant skill and the eleven-tool reference |
 | `docs/` | Privacy guide, client guides, compatibility table and sources |
 | `examples/` | Synthetic example conversations |

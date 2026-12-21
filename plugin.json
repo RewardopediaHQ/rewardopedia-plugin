@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "rewardopedia",
   "version": "0.1.0",
-  "description": "Search and compare US credit cards with source-backed facts and get a qualitative shortlist that can use context you choose to save, inspect and delete.",
+  "description": "Explore destinations, compare hotels and check loyalty programs and transfer partners. Compare US card fees and rewards for your trip.",
   "author": {
     "name": "Rewardopedia",
     "url": "https://www.rewardopedia.com"
@@ -11,20 +11,21 @@
   "repository": "https://github.com/RewardopediaHQ/rewardopedia-plugin",
   "license": "MIT",
   "keywords": [
-    "credit-cards",
-    "rewards",
-    "card-comparison",
-    "recommendations",
-    "mcp"
+    "travel",
+    "destinations",
+    "hotels",
+    "loyalty-programs",
+    "points-transfers",
+    "credit-cards"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Rewardopedia",
-        "shortDescription": "Source-backed US card answers",
-        "longDescription": "Search and compare US credit cards using published, source-referenced facts, then ask for a qualitative shortlist for a supported goal. Saved context is optional, stays with your Rewardopedia account, and can be inspected or deleted at any time. Unknown facts stay unknown, and the plugin makes no approval-odds, dollar-savings or cross-currency value claims.",
+        "shortDescription": "Destinations, hotels & rewards",
+        "longDescription": "Planning a trip? Compare destinations by season, relative cost and visa requirements. Explore neighborhoods and activities, then compare hotels by amenities, star rating and travel time from the airport. Ask for sources and review dates in English or Spanish.\n\nCheck hotel loyalty tiers and points transfer partners. See which programs operate at your destination and compare published US credit card fees, benefits and rewards.\n\nConnect a Rewardopedia account to use these tools. Travel lookups are read-only. Rewardopedia keeps a sanitized history of card searches and comparisons. You can view, correct or delete saved preferences and delete request history across connected assistants.\n\nRewardopedia provides general information only. It does not provide investment, financial, credit, tax or legal advice. It cannot book travel, transfer points, predict credit approval or guarantee savings.",
         "developerName": "Rewardopedia",
-        "category": "Finance",
+        "category": "Travel",
         "capabilities": [
           "Read",
           "Write"
@@ -32,8 +33,9 @@
         "websiteURL": "https://www.rewardopedia.com",
         "termsOfServiceURL": "https://www.rewardopedia.com/terms",
         "defaultPrompt": [
-          "Use Rewardopedia to compare two US credit cards I name, keeping fees and conditions attached.",
-          "Use Rewardopedia to suggest cards for my dining goal, and show me what you will remember first."
+          "Compare two destinations for October by season and cost. What neighborhoods and activities should I explore?",
+          "Find hotels with a pool and a short airport taxi ride. Compare verified amenities and flag missing details.",
+          "Which programs transfer points to World of Hyatt? Show published ratios and sources."
         ],
         "supportURL": "https://www.rewardopedia.com/contact",
         "privacyPolicyURL": "https://www.rewardopedia.com/policy",

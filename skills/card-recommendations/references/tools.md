@@ -43,7 +43,7 @@ never substitute an application link for a missing citation.
   `false` or "none".
 - **Bounded output.** Lists are paged or capped. A short list is not proof that
   no other cards exist.
-- **Request history.** Every tool call except `forget_my_context` is recorded
+- **Request history.** Every card or context tool call except `forget_my_context` is recorded
   in the account's sanitized request history (operation, sanitized inputs,
   outcome and context version). Card tools record interest only (search text
   with long numbers, credentials and links redacted, filters and card slugs),
