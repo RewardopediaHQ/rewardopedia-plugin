@@ -1,9 +1,12 @@
 {
-  "version": null,
+  "version": "0.1.0",
   "sharedBackend": {
-    "status": "pending",
-    "verifiedAt": null,
-    "serviceCommit": null,
-    "evidence": []
+    "status": "accepted",
+    "verifiedAt": "2026-12-20",
+    "serviceCommit": "c25aa05ec19f7deef470c939f3be4c0fff80a74c",
+    "evidence": [
+      "https://github.com/RewardopediaHQ/rewardopedia-plugin/blob/main/docs/compatibility.md#v010-release-evidence",
+      "https://github.com/RewardopediaHQ/rewardopedia-plugin/blob/main/docs/evidence/claude-2026-12-03.md"
+    ]
   }
 }

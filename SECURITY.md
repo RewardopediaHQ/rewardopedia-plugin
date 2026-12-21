@@ -32,8 +32,7 @@ values.
 
 ## Supported versions
 
-Nothing has been released yet. Once `v0.1.0` is tagged, security fixes apply to
-the latest release.
+Security fixes apply to the latest stable release, starting with `v0.1.0`.
 
 ## If a secret is exposed
 

@@ -29,6 +29,28 @@ selective and full deletion, stale sources, the full failure matrix or
 installation from a frozen package. Website citations were missing on
 tested responses. Neither web run qualifies a CLI or a marketplace install.
 
+## v0.1.0 release evidence
+
+The release readback ran on December 20, 2026 Eastern time (December 21 UTC).
+The API served `c25aa05ec19f7deef470c939f3be4c0fff80a74c`.
+MCP served `ce3717579bee64f8ebd3ad249fdf135f1ba85614` and
+reported version 0.1.0 with all 21 required tools registered.
+
+- Both production checks returned 208 publication-qualified cards in English
+  and 207 in Spanish for the US market. Detail, batch and locale checks passed.
+- All 39 site checks passed. From 00:38:50 to 00:39:38 UTC, all 65 observed
+  GET requests to `/v1/cards` returned HTTP 200. The 95th percentile was
+  1,458 ms. Serving deployment IDs were unchanged across the measurement.
+- Earlier two-account checks confirmed saved-context isolation, correction
+  and deletion. Revoked access returned 401 and reconnect restored access.
+  At one account’s minute limit it received 429 while the other received 200.
+  Separate admin and non-admin sign-ins confirmed the expected roles.
+- The release owner deferred the live 60-second card withdrawal and restoration
+  drill. That timing remains unverified.
+
+The [Claude desktop evidence](evidence/claude-2026-12-03.md) applies to the
+custom connector only. The release does not extend that result to other clients.
+
 ## Consumer surfaces
 
 | Client | Tested surface | Account prerequisites | Status | Verification date | Evidence |
