@@ -6,6 +6,10 @@ follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- Lead with destinations, hotels and trip rewards. Document all ten travel
+  tools, travel permissions and account history, and clarify the limits of
+  financial and investment information.
+
 ## [0.1.0] - 2026-12-20
 
 ### First stable release

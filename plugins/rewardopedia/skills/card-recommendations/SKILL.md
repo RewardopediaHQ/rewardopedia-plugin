@@ -10,20 +10,22 @@ metadata:
 
 # Rewardopedia card recommendations
 
+Rewardopedia provides general information only. It does not provide investment, financial, credit, tax or legal advice. Explain this limit when discussing individual choices.
+
 The Rewardopedia tools return published, source-referenced US credit card facts
 and qualitative shortlists. The server's advertised tool descriptions and
 input/output schemas are authoritative; this skill describes how to use them
 well. Tool-by-tool behaviour is in [references/tools.md](references/tools.md).
 
-## Before the first Rewardopedia call
+## Before the first card or context call
 
-Every Rewardopedia tool call except a deletion, including card searches and
+Every card or context tool call except a deletion, including card searches and
 comparisons, is recorded in a sanitized request history on the user's
 Rewardopedia account.
-Before the first Rewardopedia tool call in a conversation, tell the user in one
+Before the first card or context tool call in a conversation, tell the user in one
 or two sentences:
 
-- that Rewardopedia keeps a sanitized history of each Rewardopedia request,
+- that Rewardopedia keeps a sanitized history of each card or context request,
   searches and comparisons included, until they delete it;
 - that facts they state explicitly (cards they hold, spending, goals,
   preferences, constraints, temporary plans) are saved, and that you will not

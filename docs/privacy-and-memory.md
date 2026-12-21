@@ -21,15 +21,15 @@ Grok or Perplexity) keeps your conversation under its own privacy terms.
 | Preferences and constraints | "No annual fee above $95", "no foreign transaction fee" | Explicit disclosures |
 | Temporary plans | "Trip abroad next month" | Explicit disclosures; they stop influencing results when they expire |
 | Provenance | Which request saved a fact, when, and what it replaced | Every saved change |
-| Sanitized request history | Tool name, sanitized inputs, outcome, context version, and for recommendations the saved facts that were used | Every authenticated, validated tool call except a deletion, including ones that fail for business reasons |
+| Sanitized request history | Tool name, sanitized inputs, outcome, context version, and for recommendations the saved facts that were used | Every authenticated, validated card or context call except a deletion, including ones that fail for business reasons |
 
 Facts are saved when you state them explicitly. Rewardopedia's instructions tell
 your assistant to explain what is saved before its first Rewardopedia request
 in a conversation, and not to save anything you ask it not to. The request
-history is different: it is recorded automatically for every Rewardopedia tool
-request except a deletion, including card searches and comparisons, even if you
-never save a fact. If a request cannot be recorded, it returns an error instead
-of a result.
+history includes card searches and comparisons even if you never save a fact.
+If a required history entry cannot be recorded, the request fails. Travel
+lookups, including hotel and loyalty queries, do not add entries to this
+account history.
 
 What the history keeps depends on the request:
 
@@ -96,6 +96,7 @@ email info@rewardopedia.com.
 
 | Permission | Lets the assistant |
 | --- | --- |
+| `travel:read` | Read destination, hotel, loyalty and trip rewards data |
 | `cards:read` | Look up, search and compare published card facts, and ask for recommendations |
 | `context:read` | Read your saved context and history, and use saved facts in recommendations |
 | `context:write` | Save, correct and delete your context |
