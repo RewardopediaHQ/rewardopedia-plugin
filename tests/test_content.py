@@ -8,6 +8,7 @@ from typing import Any
 import pytest
 
 from validation import content
+from validation.constants import TRAVEL_TOOLS
 
 from .conftest import edit_json, errors, replace_text, write_json, write_text
 
@@ -54,9 +55,23 @@ def test_identity_must_match_across_manifests(repo: Path) -> None:
     assert any("description differs" in e for e in found)
 
 
-def test_all_eleven_tools_are_documented(repo: Path) -> None:
-    replace_text(repo, content.TOOLS_DOC, "### `get_card_fees`", "### get card fees")
+@pytest.mark.parametrize(
+    ("doc", "tool"),
+    [(content.TOOLS_DOC, "get_card_fees"), (content.TRAVEL_TOOLS_DOC, "get_trip_card_paths")],
+)
+def test_every_tool_is_documented(repo: Path, doc: str, tool: str) -> None:
+    assert errors(content.check_tools_doc(repo)) == []
+    replace_text(repo, doc, f"### `{tool}`", f"### {tool}")
     assert any("tool headings" in e for e in errors(content.check_tools_doc(repo)))
+
+
+def test_travel_reference_order_covers_every_travel_tool() -> None:
+    assert sorted(content.TRAVEL_DOC_ORDER) == sorted(TRAVEL_TOOLS)
+
+
+def test_travel_permission_is_documented(repo: Path) -> None:
+    replace_text(repo, content.TRAVEL_TOOLS_DOC, "`travel:read`", "travel access")
+    assert any("`travel:read`" in e for e in errors(content.check_tools_doc(repo)))
 
 
 def test_example_schema_tool_enum_matches(repo: Path) -> None:
@@ -71,7 +86,7 @@ def test_example_schema_tool_enum_matches(repo: Path) -> None:
 README = (
     "# Rewardopedia plugin\n\n"
     "> **NOT YET LIVE.** The server at `https://mcp.rewardopedia.com/mcp` has not launched.\n\n"
-    "Scopes: `cards:read`, `context:read` and `context:write`.\n\n"
+    "Scopes: `cards:read`, `context:read`, `context:write` and `travel:read`.\n\n"
     "Read the [privacy guide](docs/privacy-and-memory.md) first, then a\n"
     "[setup guide](docs/clients/claude.md).\n"
 )

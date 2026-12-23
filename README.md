@@ -21,7 +21,8 @@ This MIT-licensed plugin connects your assistant to
 Try “Compare two destinations for October. Show me local activities, typical
 costs and hotels with a pool. Include your sources and flag missing details.”
 
-See the [travel skill](skills/travel-recommendations/SKILL.md) and the
+See the [travel skill](skills/travel-recommendations/SKILL.md), the
+[travel tool reference](skills/travel-recommendations/references/tools.md) and the
 [card and context reference](skills/card-recommendations/references/tools.md).
 
 | Area | Tools |
@@ -129,8 +130,8 @@ listed in [docs/sources.md](docs/sources.md).
 | `plugin.json`, `mcp.json` | Portable [Agent Plugins 1.0.0](https://agent-plugins.org/) manifest and remote MCP server, with OpenAI install-surface metadata |
 | `.claude-plugin/plugin.json`, `.mcp.json` | Claude Code plugin manifest and remote MCP server |
 | `.claude-plugin/marketplace.json` | Claude Code marketplace that serves this repository as one plugin |
-| `skills/travel-recommendations/` | Destination, hotel and loyalty lookups |
-| `skills/card-recommendations/` | Assistant skill and the eleven-tool reference |
+| `skills/travel-recommendations/` | Destination, hotel and loyalty lookups, and the travel tool reference |
+| `skills/card-recommendations/` | Assistant skill and the card and context tool reference |
 | `docs/` | Privacy guide, client guides, compatibility table and sources |
 | `examples/` | Synthetic example conversations |
 | `schemas/`, `validation/`, `scripts/`, `tests/` | Validation used locally and in CI, including the server's tool contract in `schemas/vendor/rewardopedia-mcp/` that the examples are checked against |

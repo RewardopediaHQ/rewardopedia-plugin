@@ -16,9 +16,12 @@ import sys
 from rewardopedia_mcp.card_tools import register_card_tools
 from rewardopedia_mcp.config import Settings
 from rewardopedia_mcp.context_tools import register_context_tools
+from rewardopedia_mcp.destination_tools import register_destination_tools
+from rewardopedia_mcp.hotel_signal_tools import register_hotel_signal_tools
 from rewardopedia_mcp.recommendation_tools import register_recommendation_tools
 from rewardopedia_mcp.server import create_protocol
 from rewardopedia_mcp.tools import UpstreamSlot
+from rewardopedia_mcp.travel_graph_tools import register_travel_graph_tools
 
 
 async def main(commit: str) -> None:
@@ -27,6 +30,9 @@ async def main(commit: str) -> None:
     register_card_tools(server, upstream)
     register_recommendation_tools(server, upstream)
     register_context_tools(server, upstream)
+    register_destination_tools(server, upstream)
+    register_hotel_signal_tools(server, upstream)
+    register_travel_graph_tools(server, upstream)
     tools = []
     for tool in await server.list_tools():
         dumped = tool.model_dump(by_alias=True, exclude_none=True, mode="json")

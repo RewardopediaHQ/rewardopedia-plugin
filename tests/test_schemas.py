@@ -141,7 +141,7 @@ def test_example_results_use_only_returned_fields(repo: Path) -> None:
     assert any("does not return: excluded" in e for e in errors(schemas.check_example_calls(repo)))
 
 
-def test_tool_snapshot_must_list_the_eleven_tools(repo: Path) -> None:
+def test_tool_snapshot_must_list_every_tool(repo: Path) -> None:
     edit_json(repo, schemas.TOOL_SNAPSHOT, lambda d: d["tools"].pop())
     assert any("tools must be exactly" in e for e in errors(schemas.load_tool_snapshot(repo)[1]))
 

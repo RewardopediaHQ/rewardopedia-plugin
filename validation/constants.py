@@ -16,8 +16,8 @@ SERVICE_LIVE = True
 REPOSITORY_URL = "https://github.com/RewardopediaHQ/rewardopedia-plugin"
 LICENSE_ID = "MIT"
 
-# The eleven MCP tools, in documentation order.
-TOOLS = (
+# The MCP tools, in the order the server registers them.
+CARD_AND_CONTEXT_TOOLS = (
     "search_cards",
     "get_card_detail",
     "compare_cards",
@@ -30,8 +30,23 @@ TOOLS = (
     "update_my_context",
     "forget_my_context",
 )
+TRAVEL_TOOLS = (
+    "list_destinations",
+    "get_destination_detail",
+    "get_hotel_signals",
+    "search_hotel_signals",
+    "score_hotel_signals",
+    "get_trip_card_paths",
+    "get_program_transfer_partners",
+    "list_hotel_programs",
+    "get_hotel_program_detail",
+    "get_destination_places",
+)
+TOOLS = CARD_AND_CONTEXT_TOOLS + TRAVEL_TOOLS
 
-SCOPES = ("cards:read", "context:read", "context:write")
+CARD_AND_CONTEXT_SCOPES = ("cards:read", "context:read", "context:write")
+TRAVEL_SCOPES = ("travel:read",)
+SCOPES = CARD_AND_CONTEXT_SCOPES + TRAVEL_SCOPES
 
 # Manifests that carry the plugin release version.
 VERSIONED_MANIFESTS = ("plugin.json", ".claude-plugin/plugin.json", ".cursor-plugin/plugin.json")

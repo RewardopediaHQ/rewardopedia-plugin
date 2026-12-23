@@ -20,6 +20,6 @@ def test_clean_repository_exits_zero(repo: Path, capsys: pytest.CaptureFixture[s
 
 
 def test_errors_exit_one(repo: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    edit_json(repo, "plugin.json", lambda d: d.update(version="0.2.0-dev"))
+    edit_json(repo, "plugin.json", lambda d: d.update(version="99.0.0-dev"))
     assert validate.main(["versions", "--root", str(repo), "--ref", ""]) == 1
     assert "versions differ" in capsys.readouterr().out

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "rewardopedia",
-  "version": "0.1.0",
+  "version": "0.2.0-dev",
   "description": "Explore destinations, compare hotels and check loyalty programs and transfer partners. Compare US card fees and rewards for your trip.",
   "author": {
     "name": "Rewardopedia",
