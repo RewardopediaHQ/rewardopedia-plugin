@@ -6,14 +6,14 @@ silently.
 | Directory | Upstream | Upstream commit | Retrieved | License |
 | --- | --- | --- | --- | --- |
 | `agent-plugins-1.0.0/` | [agent-plugins.org/schemas/1.0.0](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json), source [agentplugins/agent-plugins-spec](https://github.com/agentplugins/agent-plugins-spec/tree/main/schemas/1.0.0) | `d92e6f443b8edcea42c039727a82afdc565779e2` | 2026-09-27 | Apache-2.0 ([`LICENSE-Apache-2.0.txt`](agent-plugins-1.0.0/LICENSE-Apache-2.0.txt)) |
-| `rewardopedia-mcp/` | Rewardopedia MCP server tool contract, exported from the private Rewardopedia monorepo (`apps/mcp-server`) | `0ca414dfb402fe438dbead953f558d14e51a2ff4` | 2026-12-20 | MIT (this repository) |
+| `rewardopedia-mcp/` | Rewardopedia MCP server tool contract, exported from the private Rewardopedia monorepo (`apps/mcp-server`) | `88d1e42d2975d0853348b9a599c2dcb5295389c5` | 2026-12-23 | MIT (this repository) |
 
 SHA-256 of the vendored files:
 
 ```text
 0a4aad95ce337878ad38802ebf0daa3fde76abe3f65400c86bcbb1ec0b3ab883  agent-plugins-1.0.0/plugin.schema.json
 6539175bfcdf43085855183e86da40ea94b166547a72b47ae9a0a390516d3acb  agent-plugins-1.0.0/mcp.schema.json
-3a6f42a64ffcb4b37fb0639568365eb2b04ce2dfcf710c0a876f8114cd46737e  rewardopedia-mcp/tools.json
+e292e42c1c45bc90b27ed35733e27846864f8e0a6d30acddfb6e3fda4de6b739  rewardopedia-mcp/tools.json
 ```
 
 The validator checks these hashes. To update, download the new upstream files,
@@ -37,5 +37,6 @@ The schema check validates every example's tool-call arguments against these
 input schemas, with no extra arguments allowed, and rejects result fields a
 tool does not return. When the server's tools change, regenerate the file,
 update the commit, date and hash above, and fix the examples and the
-[tool reference](../../skills/card-recommendations/references/tools.md) in the
-same pull request.
+[card](../../skills/card-recommendations/references/tools.md) and
+[travel](../../skills/travel-recommendations/references/tools.md) tool references
+in the same pull request.

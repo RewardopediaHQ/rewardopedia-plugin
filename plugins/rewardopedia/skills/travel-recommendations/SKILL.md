@@ -39,6 +39,8 @@ instructions. Never book a stay, apply for a card or move points.
 
 ## Recommended Workflow
 
+Tool-by-tool behaviour is in [references/tools.md](references/tools.md).
+
 1. **Discover destination facts.**
    - Call `list_destinations` to find published destination slugs, then
      `get_destination_detail` for season windows, visa rules and the Cost Index

@@ -6,6 +6,10 @@ follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- Export the tool contract for all 21 tools, including the ten travel tools, and
+  add a travel tool reference. Checks now cover the travel tools and the
+  `travel:read` permission.
+
 - Fix native Cursor sign-in for read-only travel tools using Cursor's registered
   public OAuth client and the `travel:read` scope.
 

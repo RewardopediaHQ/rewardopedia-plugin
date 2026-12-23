@@ -1,4 +1,4 @@
-# Rewardopedia MCP tools
+# Rewardopedia card and context tools
 
 The server at `https://mcp.rewardopedia.com/mcp` is live. The package is
 in pre-release. This guide covers the eleven card and context tools in the
@@ -48,7 +48,7 @@ never substitute an application link for a missing citation.
   outcome and context version). Card tools record interest only (search text
   with long numbers, credentials and links redacted, filters and card slugs),
   never ownership. A call that cannot be recorded returns an error instead of
-  its result, so no tool is read-only. See
+  its result, so no card or context tool is read-only. See
   [the privacy guide](https://github.com/RewardopediaHQ/rewardopedia-plugin/blob/main/docs/privacy-and-memory.md).
 - **Quotas.** Each account is limited across all connected clients: 100
   requests per minute and 1,000 per hour.

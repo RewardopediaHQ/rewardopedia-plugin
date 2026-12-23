@@ -13,6 +13,8 @@ from .common import Finding, load_json, read_text, repo_files
 from .constants import (
     BRAND_DOMAIN,
     CANONICAL_ENDPOINT,
+    CARD_AND_CONTEXT_SCOPES,
+    CARD_AND_CONTEXT_TOOLS,
     CLIENT_GUIDES,
     LICENSE_ID,
     MARKETPLACE,
@@ -23,11 +25,31 @@ from .constants import (
     SERVICE_HOST,
     SERVICE_LIVE,
     TOOLS,
+    TRAVEL_SCOPES,
 )
 from .links import is_reserved_example
 
 CHECK = "content"
 TOOLS_DOC = "skills/card-recommendations/references/tools.md"
+TRAVEL_TOOLS_DOC = "skills/travel-recommendations/references/tools.md"
+# The travel reference groups tools by task rather than by registration order.
+TRAVEL_DOC_ORDER = (
+    "list_destinations",
+    "get_destination_detail",
+    "get_destination_places",
+    "search_hotel_signals",
+    "get_hotel_signals",
+    "score_hotel_signals",
+    "list_hotel_programs",
+    "get_hotel_program_detail",
+    "get_program_transfer_partners",
+    "get_trip_card_paths",
+)
+# Each tool reference, the tools it documents and the permissions they need.
+TOOL_REFERENCES = (
+    (TOOLS_DOC, CARD_AND_CONTEXT_TOOLS, CARD_AND_CONTEXT_SCOPES),
+    (TRAVEL_TOOLS_DOC, TRAVEL_DOC_ORDER, TRAVEL_SCOPES),
+)
 TOOL_HEADING = re.compile(r"^### `([a-z_]+)`", re.MULTILINE)
 URL = re.compile(r"https?://[^\s\"'<>)`\]]+")
 CODE_URL = re.compile(r"`(https?://[^`\s]+)`")
@@ -149,31 +171,31 @@ def check_endpoint_references(root: Path) -> list[Finding]:
 
 def check_tools_doc(root: Path) -> list[Finding]:
     findings: list[Finding] = []
-    text = read_text(root, TOOLS_DOC)
-    if text is None:
-        return [Finding(CHECK, TOOLS_DOC, "tool reference is missing")]
-    documented = TOOL_HEADING.findall(text)
-    if documented != list(TOOLS):
-        findings.append(
-            Finding(
-                CHECK,
-                TOOLS_DOC,
-                f"tool headings must be exactly {', '.join(TOOLS)} in order; found "
-                f"{', '.join(documented) or 'none'}",
+    for doc, tools, scopes in TOOL_REFERENCES:
+        text = read_text(root, doc)
+        if text is None:
+            findings.append(Finding(CHECK, doc, "tool reference is missing"))
+            continue
+        documented = TOOL_HEADING.findall(text)
+        if documented != list(tools):
+            findings.append(
+                Finding(
+                    CHECK,
+                    doc,
+                    f"tool headings must be exactly {', '.join(tools)} in order; found "
+                    f"{', '.join(documented) or 'none'}",
+                )
             )
-        )
-    for scope in SCOPES:
-        if f"`{scope}`" not in text:
-            findings.append(Finding(CHECK, TOOLS_DOC, f"scope `{scope}` is not documented"))
+        for scope in scopes:
+            if f"`{scope}`" not in text:
+                findings.append(Finding(CHECK, doc, f"scope `{scope}` is not documented"))
     schema, load_findings = load_json(root, "schemas/example.schema.json", CHECK)
     findings.extend(load_findings)
     if isinstance(schema, dict):
         enum = schema.get("$defs", {}).get("tool", {}).get("enum")
         if enum != list(TOOLS):
             findings.append(
-                Finding(
-                    CHECK, "schemas/example.schema.json", "tool enum must list the eleven tools"
-                )
+                Finding(CHECK, "schemas/example.schema.json", "tool enum must list every tool")
             )
     return findings
 
